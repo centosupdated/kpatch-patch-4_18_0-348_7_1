@@ -1,17 +1,21 @@
 # Set to 1 if building an empty subscription-only package.
-%define empty_package		1
+%define empty_package		0
 
 #######################################################
 # Only need to update these variables and the changelog
 %define kernel_ver	4.18.0-348.7.1.el8_5
 %define kpatch_ver	0.9.5
-%define rpm_ver		0
-%define rpm_rel		0
+%define rpm_ver		1
+%define rpm_rel		1
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
-Source100:		XXX.patch
-#Source101:		YYY.patch
+#
+# https://bugzilla.redhat.com/2034875
+Source100: CVE-2021-4155.patch
+#
+# https://bugzilla.redhat.com/2040593
+Source101: CVE-2022-0185.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -150,5 +154,9 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Tue Jan 18 2022 Joe Lawrence <joe.lawrence@redhat.com> [1-1.el8_5]
+- kernel: fs_context: heap overflow in legacy parameter handling [2040593] {CVE-2022-0185}
+- kernel: xfs: raw block device data leak in XFS_IOC_ALLOCSP IOCTL [2034875] {CVE-2021-4155}
+
 * Tue Dec 14 2021 Yannick Cote <ycote@redhat.com> [0-0.el8]
 - An empty patch to subscribe to kpatch stream for kernel-4.18.0-348.7.1.el8_5 [2032436]

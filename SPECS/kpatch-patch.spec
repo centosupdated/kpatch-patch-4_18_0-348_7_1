@@ -6,7 +6,7 @@
 %define kernel_ver	4.18.0-348.7.1.el8_5
 %define kpatch_ver	0.9.5
 %define rpm_ver		1
-%define rpm_rel		1
+%define rpm_rel		2
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -16,6 +16,24 @@ Source100: CVE-2021-4155.patch
 #
 # https://bugzilla.redhat.com/2040593
 Source101: CVE-2022-0185.patch
+#
+# https://bugzilla.redhat.com/2031991
+Source102: CVE-2021-0920.patch
+#
+# https://bugzilla.redhat.com/2034618
+Source103: CVE-2021-4154.patch
+#
+# https://bugzilla.redhat.com/2044377
+Source104: CVE-2022-0330.patch
+#
+# https://bugzilla.redhat.com/2050135
+Source105: CVE-2022-0435.patch
+#
+# https://bugzilla.redhat.com/2052187
+Source106: CVE-2022-0492.patch
+#
+# https://bugzilla.redhat.com/2047620
+Source107: CVE-2022-22942.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -154,6 +172,14 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Fri Mar 04 2022 Yannick Cote <ycote@redhat.com> [1-2.el8_5]
+- kernel: failing usercopy allows for use-after-free exploitation [2047620] {CVE-2022-22942}
+- kernel: cgroups v1 release_agent feature may allow privilege escalation [2052187] {CVE-2022-0492}
+- kernel: remote stack overflow via kernel panic on systems using TIPC may lead to DoS [2050135] {CVE-2022-0435}
+- kernel: possible privileges escalation due to missing TLB flush [2044377] {CVE-2022-0330}
+- kernel: local privilege escalation by exploiting the fsconfig syscall parameter leads to container breakout [2034618] {CVE-2021-4154}
+- kernel: Use After Free in unix_gc() which could result in a local privilege escalation [2031991] {CVE-2021-0920}
+
 * Tue Jan 18 2022 Joe Lawrence <joe.lawrence@redhat.com> [1-1.el8_5]
 - kernel: fs_context: heap overflow in legacy parameter handling [2040593] {CVE-2022-0185}
 - kernel: xfs: raw block device data leak in XFS_IOC_ALLOCSP IOCTL [2034875] {CVE-2021-4155}

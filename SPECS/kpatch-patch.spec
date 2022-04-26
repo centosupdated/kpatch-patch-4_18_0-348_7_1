@@ -6,7 +6,7 @@
 %define kernel_ver	4.18.0-348.7.1.el8_5
 %define kpatch_ver	0.9.5
 %define rpm_ver		1
-%define rpm_rel		2
+%define rpm_rel		3
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -34,6 +34,12 @@ Source106: CVE-2022-0492.patch
 #
 # https://bugzilla.redhat.com/2047620
 Source107: CVE-2022-22942.patch
+#
+# https://bugzilla.redhat.com/2033364
+Source108: CVE-2021-4028.patch
+#
+# https://bugzilla.redhat.com/2056875
+Source109: CVE-2022-25636.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -172,6 +178,10 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Tue Apr 19 2022 Yannick Cote <ycote@redhat.com> [1-3.el8_5]
+- kernel: heap out of bounds write in nf_dup_netdev.c [2056875] {CVE-2022-25636}
+- kernel: use-after-free in RDMA listen() [2033364] {CVE-2021-4028}
+
 * Fri Mar 04 2022 Yannick Cote <ycote@redhat.com> [1-2.el8_5]
 - kernel: failing usercopy allows for use-after-free exploitation [2047620] {CVE-2022-22942}
 - kernel: cgroups v1 release_agent feature may allow privilege escalation [2052187] {CVE-2022-0492}
